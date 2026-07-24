@@ -5,6 +5,7 @@
 #include "hardware/timer.h"
 #include "hardware/clocks.h"
 #include "pico/cyw43_arch.h"
+#include "hardware/sync.h"
 
 // I2C defines
 // This example will use I2C0 on GPIO8 (SDA) and GPIO9 (SCL) running at 400KHz.
@@ -19,6 +20,7 @@ char dst[count_of(src)];
 
 int64_t alarm_callback(alarm_id_t id, void *user_data) {
     // Put your timeout handler code in here
+    printf("Alarn call!\n");
     return 0;
 }
 
@@ -87,7 +89,6 @@ int main()
     cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, 1);
 
     while (true) {
-        printf("Hello, world!\n");
-        sleep_ms(1000);
+        __wfi(); // Wait For Interrupt - puts the CPU into a low-power sleep state        
     }
 }
